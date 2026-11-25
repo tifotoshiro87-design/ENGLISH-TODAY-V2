@@ -48,7 +48,7 @@ nav button.on{color:var(--gold);font-weight:600;box-shadow:inset 0 3px var(--gol
 .mk{background:#5a2a2a;border-radius:4px;padding:0 3px}.dl .lv{display:none}.dl.v .lv{display:block}.dl.h .le{filter:blur(7px)}
 .formula{border:1px dashed #C9A646;border-radius:12px;padding:12px;text-align:center;font-size:16px;color:#E9C766}.w{border-bottom:2px solid #E9C766}
 .seg{display:flex;gap:3px}.seg i{flex:1;height:4px;border-radius:2px;background:#1d4a46}.seg i.d{background:#E9C766}
-</style></head><body>
+.hw{border-bottom:2px solid #E9C766;cursor:pointer}#nws.m-e .nvi{display:none}#nws.m-v .ne{display:none}</style></head><body>
 <div id="app">
 <header>
  <div class="row"><span class="brand">English-Today</span><button class="chip" id="lang">Tiếng Anh ▾</button></div>
@@ -63,22 +63,23 @@ nav button.on{color:var(--gold);font-weight:600;box-shadow:inset 0 3px var(--gol
  <section class="tab" id="v-roadmap"><h1>Lộ trình B2</h1><div class="card" data-go="topic"><div class="row2"><span>Phần 1 · Sử dụng tài nguyên</span><span class="m">4 bài</span></div></div><div class="card" style="opacity:.55"><div class="row2"><span>Phần 2 · Cơ hội sống</span><span class="m">Chưa có nội dung</span></div></div><div class="card" style="opacity:.55"><div class="row2"><span>Phần 3 · Thử thách</span><span class="m">Chưa có nội dung</span></div></div><div class="card" style="opacity:.55"><div class="row2"><span>Phần 4 · Sức khỏe và hạnh phúc</span><span class="m">Chưa có nội dung</span></div></div><div class="m">Bố cục theo 4 phần, 16 chủ đề của giáo trình nền.</div></section>
  <section class="tab" id="v-topic"><h1>Sử dụng tài nguyên</h1><div class="card" data-go="lesson" style="border-color:#E9C766"><div class="row2"><span>Bài 1 · Tiêu dùng có trách nhiệm</span><span class="m st1">Đang học</span></div></div><div class="card" style="opacity:.55"><div class="row2"><span>Bài 2 · Năng lượng sạch, giá hợp lý</span><span class="m">Chưa có</span></div></div><div class="card" style="opacity:.55"><div class="row2"><span>Bài 3 · Công nghiệp, đổi mới, hạ tầng</span><span class="m">Chưa có</span></div></div><div class="card" style="opacity:.55"><div class="row2"><span>Bài 4 · Bảo vệ sinh vật biển</span><span class="m">Chưa có</span></div></div></section>
  <section class="tab" id="v-part"></section>
+ <section class="tab" id="v-news"></section>
  <section class="tab" id="v-lesson"><h1>Tiêu dùng có trách nhiệm</h1><div class='m'>Khoảng 20–25 phút · 10 phần</div><div class="card" data-go="part:0"><div class="row2"><span>1. Mục tiêu bài</span><span class="m">›</span></div></div><div class="card" data-go="part:1"><div class="row2"><span>2. Hội thoại</span><span class="m">›</span></div></div><div class="card" data-go="part:2"><div class="row2"><span>3. Câu người bản xứ hay nói</span><span class="m">›</span></div></div><div class="card" data-go="part:3"><div class="row2"><span>4. Từ vựng theo cụm</span><span class="m">›</span></div></div><div class="card" data-go="part:4"><div class="row2"><span>5. Ngữ pháp</span><span class="m">›</span></div></div><div class="card" data-go="part:5"><div class="row2"><span>6. Đoạn văn ngắn</span><span class="m">›</span></div></div><div class="card" data-go="part:6"><div class="row2"><span>7. Nghe hiểu</span><span class="m">›</span></div></div><div class="card" data-go="part:7"><div class="row2"><span>8. Bạn sẽ nói gì?</span><span class="m">›</span></div></div><div class="card" data-go="part:8"><div class="row2"><span>9. Bài tập</span><span class="m">›</span></div></div><div class="card" data-go="part:9"><div class="row2"><span>10. Tóm tắt cuối bài</span><span class="m">›</span></div></div></section>
 </main>
 <div id="sheet"></div>
 <div id="toast"></div>
 <nav id="nav"><button class="on" data-t="0"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V18c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v12.5"/></svg>Học</button><button data-t="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a1 1 0 0 1 1 1v14H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1z"/><path d="M17 8h3v9a2 2 0 0 1-2 2"/><path d="M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg>Đọc báo</button><button data-t="2"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/></svg>Podcast</button><button data-t="3"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.5-4.2M4 5v3.5h3.5"/><path d="M4 13a8 8 0 0 0 14.5 4.2M20 19v-3.5h-3.5"/></svg>Ôn tập</button></nav>
 </div>
-<script src="data/b2-u01.js"></script>
+<script src="data/b2-u01.js"></script><script src="data/news.js"></script><script src="data/podcast.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const E=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-const LANGS={en:{name:'Tiếng Anh',levels:['A1','A2','B1','B2'],ready:['B2']}};
+const LANGS={en:{name:'Tiếng Anh',levels:['B1','B2','C1','C2'],ready:['B2']}};
 const SOON=['Tiếng Pháp','Tiếng Nhật','Tiếng Hàn','Tiếng Trung','Tiếng Nga','Tiếng Tây Ban Nha'];
 const D=(window.LESSONS||{}).u01;
 const STATIC={home:{id:'t0',tab:0,c:'Trang chủ'},read:{id:'t1',tab:1,c:'Đọc báo'},pod:{id:'t2',tab:2,c:'Podcast'},rev:{id:'t3',tab:3,c:'Ôn tập'},roadmap:{id:'v-roadmap',tab:0,c:'Lộ trình B2'},topic:{id:'v-topic',tab:0,c:'Phần 1'},lesson:{id:'v-lesson',tab:0,c:'Bài 1'}};
 const TABV=['home','read','pod','rev'];
-const V=k=>k.startsWith('part:')?{id:'v-part',tab:0,c:'Bài 1 · Phần '+(+k.slice(5)+1)+'/10'}:STATIC[k];
+const V=k=>k.startsWith('part:')?{id:'v-part',tab:0,c:'Bài 1 · Phần '+(+k.slice(5)+1)+'/10'}:k.startsWith('news:')?{id:'v-news',tab:1,c:'Đọc báo · Bài đọc'}:STATIC[k];
 let st={lang:'en',level:'B2',done:false,words:[]},hist=['home'],hi=0,R=1;
 try{Object.assign(st,JSON.parse(localStorage.getItem('et_state')||'{}'))}catch(e){}
 function save(){try{localStorage.setItem('et_state',JSON.stringify(st))}catch(e){}}
@@ -103,6 +104,14 @@ const parts=[
 ()=>H('Bạn sẽ nói gì?')+mcq(D.sit2),
 ()=>H('Bài tập')+D.gap.map((g,i)=>gap(g,(i+1)+'. Điền từ')).join('')+ord(D.ord,'3. Sắp xếp câu')+mcq(D.tf,'4. Đúng hay sai?')+rev('5. Dịch Việt–Anh',D.tr.vi,D.tr.a,'Gõ câu dịch của bạn')+rev('6. Viết 1–2 câu',D.wr.q,D.wr.a,'Viết câu của bạn')+M('Câu 5 và 6 là câu hỏi mở: app không tự chấm, bạn tự so với câu mẫu.'),
 ()=>H('Tóm tắt cuối bài')+C(T('Từ vựng')+M(D.voc.map(v=>v[0]).join(' · ')))+C(T('Cụm câu')+M(D.phr.map(p=>p[0]).join(' · ')))+C(T('Ngữ pháp')+N(D.gr.name+': '+D.gr.f1))+'<button class="chip" data-addw="all">+ Thêm tất cả từ vào ôn tập</button><button class="go" data-fin="1">Hoàn thành bài</button>'];
+
+const NW=window.NEWS||[],PC=window.PODCAST||{chan:[],clips:[]};
+const EXT=[['VOA Learning English (phạm vi công cộng)','https://learningenglish.voanews.com/'],['Wikinews (CC BY)','https://en.wikinews.org/'],['The Guardian','https://www.theguardian.com/'],['NPR','https://www.npr.org/'],['BBC News','https://www.bbc.com/news']];
+const LK=(u,t,on)=>'<a class="chip'+(on?' on':'')+'" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none" target="_blank" rel="noopener" href="'+u+'">'+t+'</a>';
+const hw=(s,w)=>{let t=E(s);w.forEach((x,i)=>{t=t.replace(new RegExp('\\b('+x[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')\\b','i'),'<span class="hw" data-hw="'+i+'">$1</span>')});return t};
+const newsList=()=>H('Đọc báo')+M('Bài song ngữ từ nguồn được phép dùng lại. Bài mới được thêm theo từng đợt.')+NW.map((a,i)=>C(T(a.level+' · '+a.src)+'<h2 style="margin:4px 0">'+a.title+'</h2>'+M(a.sum)+'<div style="margin-top:8px"><button class="chip on" data-go="news:'+i+'">Đọc bài</button></div>')).join('')+C(T('Nguồn tham khảo (mở trang gốc)')+EXT.map(x=>'<div class="row2" style="margin:8px 0"><span>'+x[0]+'</span>'+LK(x[1],'Mở ↗')+'</div>').join('')+M('Các trang này có bản quyền riêng nên app chỉ dẫn liên kết, không sao chép nội dung.'));
+const podList=()=>H('Podcast')+M('Bấm để mở YouTube trong tab mới. App không nhúng video và không lưu lời thoại.')+PC.chan.map(c=>C(T('Kênh')+'<h2 style="margin:4px 0">'+c.name+'</h2>'+M(c.desc)+'<div style="margin-top:8px">'+LK(c.url,'Mở kênh ↗',1)+'</div>')).join('')+(PC.clips.length?PC.clips.map(c=>C(T(c.chan+' · '+c.level)+'<b>'+c.title+'</b>'+M(c.sum)+'<div style="margin-top:8px">'+LK(c.url,'Mở YouTube ↗')+'</div>')).join(''):C(M('Chưa có clip cụ thể. Danh sách clip sẽ được thêm khi có đường dẫn video đã kiểm tra.')));
+function reader(i){const a=NW[i];return H(a.title)+M(a.src+' · '+a.date+' · cấp '+a.level)+'<div class="rw">'+[['b','Song ngữ'],['e','Chỉ Anh'],['v','Chỉ Việt']].map(x=>'<button class="chip'+(x[0]=='b'?' on':'')+'" data-nm="'+x[0]+'">'+x[1]+'</button>').join('')+'</div><div id="nws" class="m-b">'+C(a.s.map(s=>'<div class="ne en" style="margin-top:10px">'+hw(s[0],a.w)+'</div><div class="nvi m">'+s[1]+'</div>').join(''))+'</div><div id="hwbox"></div><div class="rw"><button class="go" data-nsay="'+i+'">Nghe cả bài</button><button class="chip" data-spd="0.75">Chậm</button><button class="chip on" data-spd="1">Thường</button></div>'+C(T('Từ vựng chính')+a.w.map((w,j)=>'<div class="row2" style="margin:8px 0"><span><b>'+w[0]+'</b> <span class="ipa">'+w[1]+'</span><br><span class="m">'+w[2]+'</span></span><button class="chip" data-addn="'+i+'.'+j+'">+ Ôn tập</button></div>').join(''))+a.q.map((q,j)=>mcq(q,'Câu hỏi '+(j+1)+'/'+a.q.length)).join('')+M('Nguồn: '+a.credit)+LK(a.url,'Đọc bản gốc ↗')}
 function partHTML(n){return parts[n]()+'<div class="rw" style="margin-top:6px">'+(n>0?'<button class="chip" data-go="part:'+(n-1)+'">‹ Phần trước</button>':'')+(n<9?'<button class="chip on" data-go="part:'+(n+1)+'">Phần sau ›</button>':'')+'</div>'}
 function render(){
  const L=LANGS[st.lang],k=hist[hi],Vw=V(k);
@@ -110,7 +119,7 @@ function render(){
  $('#levels').innerHTML=L.levels.map(l=>'<button class="chip '+(l===st.level?'on':(L.ready.includes(l)?'':'off'))+'" data-l="'+l+'">'+l+'</button>').join('');
  $('#sheet').innerHTML='<div class="t">Chọn ngôn ngữ</div><div class="g"><button class="chip on">'+L.name+' · đang học</button>'+SOON.map(n=>'<button class="chip off" disabled>'+n+' · sắp có</button>').join('')+'</div>';
  if(k.startsWith('part:'))$('#v-part').innerHTML=partHTML(+k.slice(5));
- $('#sdone').textContent=(st.done?1:0)+'/16';$('#swords').textContent=st.words.length;$$('.st1').forEach(e=>e.textContent=st.done?'✓ Xong':'Đang học');
+ if(k.startsWith('news:'))$('#v-news').innerHTML=reader(+k.slice(5));$('#t1').innerHTML=newsList();$('#t2').innerHTML=podList();$('#sdone').textContent=(st.done?1:0)+'/16';$('#swords').textContent=st.words.length;$$('.st1').forEach(e=>e.textContent=st.done?'✓ Xong':'Đang học');
  $('#t3').innerHTML=H('Ôn tập')+(st.words.length?st.words.map(w=>C('<b>'+w.w+'</b> <span class="ipa">'+w.ipa+'</span><div class="m">'+w.vi+'</div>')).join(''):C(M('Chưa có từ nào. Bấm “+ Ôn tập” ở Phần 4 hoặc Phần 10 của bài học.')))+M('Lịch ôn ngắt quãng (1, 3, 7, 14 ngày) chưa được làm trong bản này.');
  $$('.tab').forEach(s=>s.classList.toggle('on',s.id===Vw.id));
  $$('#nav button').forEach(b=>b.classList.toggle('on',+b.dataset.t===Vw.tab));
@@ -121,7 +130,7 @@ function keep(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},()=>Arr
 $('#back').onclick=()=>{if(hi>0){hi--;render()}};
 $('#fwd').onclick=()=>{if(hi<hist.length-1){hi++;render()}};
 $('#nav').onclick=e=>{const b=e.target.closest('button');if(b)go(TABV[+b.dataset.t])};
-$('#levels').onclick=e=>{const b=e.target.closest('button');if(!b)return;const l=b.dataset.l;if(!LANGS[st.lang].ready.includes(l)){toast('Cấp '+l+' chưa có trong giáo trình này');return}st.level=l;save();render()};
+$('#levels').onclick=e=>{const b=e.target.closest('button');if(!b)return;const l=b.dataset.l;if(!LANGS[st.lang].ready.includes(l)){toast('Cấp '+l+' sẽ được bổ sung sau');return}st.level=l;save();render()};
 $('#lang').onclick=()=>$('#sheet').classList.toggle('on');
 $('#main').onclick=e=>{const x=e.target,q=s=>x.closest(s);let b;
  if(b=q('[data-go]'))return go(b.dataset.go);
@@ -138,6 +147,10 @@ $('#main').onclick=e=>{const x=e.target,q=s=>x.closest(s);let b;
   return}
  if(b=q('[data-rev]')){const n=b.nextElementSibling;n.style.display=n.style.display==='none'?'block':'none';return}
  if(b=q('[data-addw]')){const k=b.dataset.addw,L=k==='all'?D.voc:[D.voc[+k]];L.forEach(v=>{if(!st.words.some(w=>w.w===v[0]))st.words.push({w:v[0],ipa:v[1],vi:v[2]})});save();$('#swords').textContent=st.words.length;toast('Đã lưu '+L.length+' mục vào ôn tập');return}
+ if(b=q('[data-hw]')){const w=NW[+hist[hi].slice(5)].w[+b.dataset.hw];$('#hwbox').innerHTML=C(T(w[0])+'<div class="ipa">'+w[1]+'</div><div>'+w[2]+'</div>');return}
+ if(b=q('[data-nm]')){$('#nws').className='m-'+b.dataset.nm;$$('[data-nm]').forEach(c=>c.classList.toggle('on',c===b));return}
+ if(b=q('[data-nsay]'))return sayAll(NW[+b.dataset.nsay].s.map(s=>s[0]));
+ if(b=q('[data-addn]')){const p=b.dataset.addn.split('.'),w=NW[+p[0]].w[+p[1]];if(!st.words.some(x=>x.w===w[0]))st.words.push({w:w[0],ipa:w[1],vi:w[2]});save();$('#swords').textContent=st.words.length;toast('Đã lưu vào ôn tập');return}
  if(b=q('[data-fin]')){st.done=true;save();toast('Đã hoàn thành bài 1');go('lesson')}};
 render();
 </script></body></html>
