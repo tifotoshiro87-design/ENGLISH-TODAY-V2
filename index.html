@@ -76,14 +76,15 @@ nav button{flex:none;height:76px}nav button.on{box-shadow:inset 3px 0 var(--gold
 <div id="toast"></div>
 <nav id="nav"><button class="on" data-t="0"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V18c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v12.5"/></svg>Học</button><button data-t="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a1 1 0 0 1 1 1v14H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1z"/><path d="M17 8h3v9a2 2 0 0 1-2 2"/><path d="M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg>Đọc báo</button><button data-t="2"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/></svg>Podcast</button><button data-t="3"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.5-4.2M4 5v3.5h3.5"/><path d="M4 13a8 8 0 0 0 14.5 4.2M20 19v-3.5h-3.5"/></svg>Ôn tập</button></nav>
 </div>
-<script src="data/curriculum.js"></script><script src="data/b2-u01.js"></script><script src="data/b2-u02.js"></script><script src="data/b2-u03.js"></script><script src="data/b2-u04.js"></script><script src="data/b2-u05.js"></script><script src="data/b2-u06.js"></script><script src="data/b2-u07.js"></script><script src="data/b2-u08.js"></script><script src="data/b2-u09.js"></script><script src="data/b2-u10.js"></script><script src="data/b2-u11.js"></script><script src="data/b2-u12.js"></script><script src="data/b2-u13.js"></script><script src="data/b2-u14.js"></script><script src="data/b2-u15.js"></script><script src="data/b2-u16.js"></script><script src="data/news.js"></script><script src="data/podcast.js"></script>
+<script src="data/languages.js"></script><script src="data/en/news.js"></script><script src="data/en/podcast.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const E=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-const LANGS={en:{name:'Tiếng Anh',levels:['B1','B2','C1','C2'],ready:['B2']}};
+const LANGS=window.LANGS_REG;
 const SOON=['Tiếng Pháp','Tiếng Nhật','Tiếng Hàn','Tiếng Trung','Tiếng Nga','Tiếng Tây Ban Nha'];
-let D=null,cur='u01';const LES=()=>window.LESSONS||{},CURR=window.CURR||[],cn=id=>'Bài '+(+id.slice(1)),allL=CURR.flatMap(t=>t.l),ready=id=>!!LES()[id];
-const STATIC={home:{id:'t0',tab:0,c:'Trang chủ'},read:{id:'t1',tab:1,c:'Đọc báo'},pod:{id:'t2',tab:2,c:'Podcast'},rev:{id:'t3',tab:3,c:'Ôn tập'},roadmap:{id:'v-roadmap',tab:0,c:'Lộ trình B2'}};
+let D=null,cur='u01',CURR=[],allL=[],NOTE='';const LES=()=>window.LESSONS||{},NUM=id=>+(id.match(/(\d+)$/)||[0,0])[1],cn=id=>'Bài '+NUM(id),ready=id=>!!LES()[id],loaded={},ld=src=>new Promise(r=>{const e=document.createElement('script');e.src=src;e.onload=e.onerror=()=>r();document.head.appendChild(e)});
+async function useLevel(l){const k=st.lang+'/'+l,b='data/'+st.lang+'/'+l.toLowerCase()+'/';if(!loaded[k]){await ld(b+'curriculum.js');const c=(window.CURRS||{})[k]||{files:[]};await Promise.all(c.files.map(f=>ld(b+f+'.js')));loaded[k]=1}const c=(window.CURRS||{})[k]||{t:[],note:''};CURR=c.t;allL=CURR.flatMap(t=>t.l);NOTE=c.note||''}
+const STATIC={home:{id:'t0',tab:0,c:'Trang chủ'},read:{id:'t1',tab:1,c:'Đọc báo'},pod:{id:'t2',tab:2,c:'Podcast'},rev:{id:'t3',tab:3,c:'Ôn tập'},roadmap:{id:'v-roadmap',tab:0,c:'Lộ trình'}};
 const TABV=['home','read','pod','rev'];
 const V=k=>{const p=k.split(':');if(p[0]==='part')return{id:'v-part',tab:0,c:cn(p[1])+' · Phần '+(+p[2]+1)+'/10'};if(p[0]==='news')return{id:'v-news',tab:1,c:'Đọc báo · Bài đọc'};if(p[0]==='topic')return{id:'v-topic',tab:0,c:'Chủ đề '+(+p[1]+1)};if(p[0]==='lesson')return{id:'v-lesson',tab:0,c:cn(p[1])};return STATIC[k]};
 let st={lang:'en',level:'B2',done:{},words:[]},hist=['home'],hi=0,R=1;
@@ -121,10 +122,10 @@ const podList=()=>H('Podcast')+M('Bấm để mở YouTube trong tab mới. App 
 function reader(i){const a=NW[i];return H(a.title)+M(a.src+' · '+a.date+' · cấp '+a.level)+'<div class="rw">'+[['b','Song ngữ'],['e','Chỉ Anh'],['v','Chỉ Việt']].map(x=>'<button class="chip'+(x[0]=='b'?' on':'')+'" data-nm="'+x[0]+'">'+x[1]+'</button>').join('')+'</div><div id="nws" class="m-b">'+C(a.s.map(s=>'<div class="ne en" style="margin-top:10px">'+hw(s[0],a.w)+'</div><div class="nvi m">'+s[1]+'</div>').join(''))+'</div><div id="hwbox"></div><div class="rw"><button class="go" data-nsay="'+i+'">Nghe cả bài</button><button class="chip" data-spd="0.75">Chậm</button><button class="chip on" data-spd="1">Thường</button></div>'+C(T('Từ vựng chính')+a.w.map((w,j)=>'<div class="row2" style="margin:8px 0"><span><b>'+w[0]+'</b> <span class="ipa">'+w[1]+'</span><br><span class="m">'+w[2]+'</span></span><button class="chip" data-addn="'+i+'.'+j+'">+ Ôn tập</button></div>').join(''))+a.q.map((q,j)=>mcq(q,'Câu hỏi '+(j+1)+'/'+a.q.length)).join('')+M('Nguồn: '+a.credit)+LK(a.url,'Đọc bản gốc ↗')}
 const PT=['Mục tiêu bài','Hội thoại','Câu người bản xứ hay nói','Từ vựng theo cụm','Ngữ pháp','Đoạn văn ngắn','Nghe hiểu','Bạn sẽ nói gì?','Bài tập','Tóm tắt cuối bài'];
 const RC=(a,b,g,s)=>'<div class="card"'+(g?' data-go="'+g+'"':'')+(s?' style="'+s+'"':'')+'><div class="row2"><span>'+a+'</span><span class="m">'+b+'</span></div></div>';
-const roadView=()=>H('Lộ trình B2')+CURR.map((t,i)=>RC((i+1)+'. '+t.t,t.l.filter(x=>st.done[x[0]]).length+'/'+t.l.length+' bài','topic:'+i)).join('')+M('8 chủ đề, mỗi chủ đề 2 bài, theo bố cục của giáo trình nền.');
-const topicView=i=>{const t=CURR[i];return H(t.t)+t.l.map((x,j)=>ready(x[0])?RC('Bài '+(+x[0].slice(1))+' · '+x[1],st.done[x[0]]?'✓ Xong':'Mở','lesson:'+x[0]):RC('Bài '+(+x[0].slice(1))+' · '+x[1],'Chưa có nội dung','','opacity:.55')).join('')};
+const roadView=()=>H('Lộ trình '+st.level)+CURR.map((t,i)=>RC((i+1)+'. '+t.t,t.l.filter(x=>st.done[x[0]]).length+'/'+t.l.length+' bài','topic:'+i)).join('')+M(NOTE);
+const topicView=i=>{const t=CURR[i];return H(t.t)+t.l.map((x,j)=>ready(x[0])?RC(cn(x[0])+' · '+x[1],st.done[x[0]]?'✓ Xong':'Mở','lesson:'+x[0]):RC(cn(x[0])+' · '+x[1],'Chưa có nội dung','','opacity:.55')).join('')};
 const lessonView=()=>H(D.title)+M('Khoảng 20–25 phút · 10 phần')+PT.map((x,i)=>RC((i+1)+'. '+x,'›','part:'+cur+':'+i)).join('');
-function homeCard(){const n=allL.find(x=>ready(x[0])&&!st.done[x[0]])||allL.find(x=>ready(x[0]));if(!n)return;$('#hl-t').textContent='Bài '+(+n[0].slice(1))+' · '+n[1];$('#hl-s').textContent=st.done[n[0]]?'Đã hoàn thành':'Chưa hoàn thành';$('#hl-b').dataset.go='lesson:'+n[0];$('#pbar').style.width=Math.round(100*Object.keys(st.done).length/allL.length)+'%'}
+function homeCard(){const n=allL.find(x=>ready(x[0])&&!st.done[x[0]])||allL.find(x=>ready(x[0]));if(!n)return;$('#hl-t').textContent=cn(n[0])+' · '+n[1];$('#hl-s').textContent=st.done[n[0]]?'Đã hoàn thành':'Chưa hoàn thành';$('#hl-b').dataset.go='lesson:'+n[0];$('#pbar').style.width=Math.round(100*allL.filter(x=>st.done[x[0]]).length/(allL.length||1))+'%'}
 function partHTML(n){return parts[n]()+'<div class="rw" style="margin-top:6px">'+(n>0?'<button class="chip" data-go="part:'+cur+':'+(n-1)+'">‹ Phần trước</button>':'')+(n<9?'<button class="chip on" data-go="part:'+cur+':'+(n+1)+'">Phần sau ›</button>':'')+'</div>'}
 function render(){
  const L=LANGS[st.lang],k=hist[hi],Vw=V(k);
@@ -132,7 +133,7 @@ function render(){
  $('#levels').innerHTML=L.levels.map(l=>'<button class="chip '+(l===st.level?'on':(L.ready.includes(l)?'':'off'))+'" data-l="'+l+'">'+l+'</button>').join('');
  $('#sheet').innerHTML='<div class="t">Chọn ngôn ngữ</div><div class="g"><button class="chip on">'+L.name+' · đang học</button>'+SOON.map(n=>'<button class="chip off" disabled>'+n+' · sắp có</button>').join('')+'</div>';
  const pk=k.split(':');if(pk[0]==='part'){cur=pk[1];D=LES()[cur];$('#v-part').innerHTML=partHTML(+pk[2])}if(pk[0]==='lesson'){cur=pk[1];D=LES()[cur];$('#v-lesson').innerHTML=lessonView()}if(pk[0]==='topic')$('#v-topic').innerHTML=topicView(+pk[1]);$('#v-roadmap').innerHTML=roadView();homeCard();
- if(k.startsWith('news:'))$('#v-news').innerHTML=reader(+k.slice(5));$('#t1').innerHTML=newsList();$('#t2').innerHTML=podList();$('#sdone').textContent=Object.keys(st.done).length+'/'+allL.length;$('#swords').textContent=st.words.length;
+ if(k.startsWith('news:'))$('#v-news').innerHTML=reader(+k.slice(5));$('#t1').innerHTML=newsList();$('#t2').innerHTML=podList();$('#sdone').textContent=allL.filter(x=>st.done[x[0]]).length+'/'+allL.length;$('#swords').textContent=st.words.length;
  $('#t3').innerHTML=H('Ôn tập')+(st.words.length?st.words.map(w=>C('<b>'+w.w+'</b> <span class="ipa">'+w.ipa+'</span><div class="m">'+w.vi+'</div>')).join(''):C(M('Chưa có từ nào. Bấm “+ Ôn tập” ở Phần 4 hoặc Phần 10 của bài học.')))+M('Lịch ôn ngắt quãng (1, 3, 7, 14 ngày) chưa được làm trong bản này.');
  $$('.tab').forEach(s=>s.classList.toggle('on',s.id===Vw.id));
  $$('#nav button').forEach(b=>b.classList.toggle('on',+b.dataset.t===Vw.tab));
@@ -143,7 +144,7 @@ function keep(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},()=>Arr
 $('#back').onclick=()=>{if(hi>0){hi--;render()}};
 $('#fwd').onclick=()=>{if(hi<hist.length-1){hi++;render()}};
 $('#nav').onclick=e=>{const b=e.target.closest('button');if(b)go(TABV[+b.dataset.t])};
-$('#levels').onclick=e=>{const b=e.target.closest('button');if(!b)return;const l=b.dataset.l;if(!LANGS[st.lang].ready.includes(l)){toast('Cấp '+l+' sẽ được bổ sung sau');return}st.level=l;save();render()};
+$('#levels').onclick=e=>{const b=e.target.closest('button');if(!b)return;const l=b.dataset.l;if(!LANGS[st.lang].ready.includes(l)){toast('Cấp '+l+' sẽ được bổ sung sau');return}st.level=l;save();useLevel(l).then(render)};
 $('#lang').onclick=()=>$('#sheet').classList.toggle('on');
 $('#main').onclick=e=>{const x=e.target,q=s=>x.closest(s);let b;
  if(b=q('[data-go]'))return go(b.dataset.go);
@@ -165,5 +166,6 @@ $('#main').onclick=e=>{const x=e.target,q=s=>x.closest(s);let b;
  if(b=q('[data-nsay]'))return sayAll(NW[+b.dataset.nsay].s.map(s=>s[0]));
  if(b=q('[data-addn]')){const p=b.dataset.addn.split('.'),w=NW[+p[0]].w[+p[1]];if(!st.words.some(x=>x.w===w[0]))st.words.push({w:w[0],ipa:w[1],vi:w[2]});save();$('#swords').textContent=st.words.length;toast('Đã lưu vào ôn tập');return}
  if(b=q('[data-fin]')){st.done[cur]=true;save();toast('Đã hoàn thành '+cn(cur));go('lesson:'+cur)}};
-render();
+if(!LANGS[st.lang]||!LANGS[st.lang].ready.includes(st.level)){st.lang='en';st.level='B2'}
+useLevel(st.level).then(render);
 </script></body></html>
