@@ -146,7 +146,7 @@ $('#fwd').onclick=()=>{if(hi<hist.length-1){hi++;render()}};
 $('#nav').onclick=e=>{const b=e.target.closest('button');if(b)go(TABV[+b.dataset.t])};
 $('#levels').onclick=e=>{const b=e.target.closest('button');if(!b)return;const l=b.dataset.l;if(!LANGS[st.lang].ready.includes(l)){toast('Cấp '+l+' sẽ được bổ sung sau');return}st.level=l;save();useLevel(l).then(render)};
 $('#lang').onclick=()=>$('#sheet').classList.toggle('on');
-$('#sheet').onclick=async e=>{const b=e.target.closest('[data-lg]');if(!b||b.dataset.lg===st.lang)return;st.lang=b.dataset.lg;st.level=LANGS[st.lang].ready[0];save();await useLang();await useLevel(st.level);hist=['home'];hi=0;$('#sheet').classList.remove('on');render()};
+$('#sheet').onclick=async e=>{const b=e.target.closest('[data-lg]');if(!b||b.dataset.lg===st.lang)return;const U=LANGS[b.dataset.lg].ui;if(U){st.lang=b.dataset.lg;save();location.href=U;return}st.lang=b.dataset.lg;st.level=LANGS[st.lang].ready[0];save();await useLang();await useLevel(st.level);hist=['home'];hi=0;$('#sheet').classList.remove('on');render()};
 $('#main').onclick=e=>{const x=e.target,q=s=>x.closest(s);let b;
  if(b=q('[data-go]'))return go(b.dataset.go);
  if(b=q('[data-say]')){const r=R;if(b.dataset.r)R=+b.dataset.r;say(b.dataset.say);R=r;return}
@@ -167,6 +167,7 @@ $('#main').onclick=e=>{const x=e.target,q=s=>x.closest(s);let b;
  if(b=q('[data-nsay]'))return sayAll(NW[+b.dataset.nsay].s.map(s=>s[0]));
  if(b=q('[data-addn]')){const p=b.dataset.addn.split('.'),w=NW[+p[0]].w[+p[1]];if(!st.words.some(x=>x.w===w[0]))st.words.push({w:w[0],ipa:w[1],vi:w[2]});save();$('#swords').textContent=st.words.length;toast('Đã lưu vào ôn tập');return}
  if(b=q('[data-fin]')){st.done[cur]=true;save();toast('Đã hoàn thành '+cn(cur));go('lesson:'+cur)}};
+if(LANGS[st.lang]&&LANGS[st.lang].ui&&!/stay/.test(location.search)){location.replace(LANGS[st.lang].ui)}
 if(!LANGS[st.lang]||!LANGS[st.lang].ready.includes(st.level)){st.lang='en';st.level='B2'}
 useLang().then(()=>useLevel(st.level)).then(render);
 </script></body></html>
